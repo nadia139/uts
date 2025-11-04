@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistem Pemesanan Buku</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-form">
+            <h1>📚 Login Sistem Pemesanan Buku</h1>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <div class="login-links">
+                <button id="lupaPassword" class="btn-link">Lupa Password?</button>
+                <button id="daftar" class="btn-link">Daftar Akun Baru</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalLupaPassword" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Lupa Password</h2>
+            <p>Masukkan email Anda untuk reset password:</p>
+            <input type="email" id="emailReset" placeholder="Email">
+            <button class="btn-primary">Kirim Link Reset</button>
+        </div>
+    </div>
+
+    <div id="modalDaftar" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Daftar Akun Baru</h2>
+            <form id="formDaftar">
+                <input type="text" placeholder="Nama Lengkap" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <input type="password" placeholder="Konfirmasi Password" required>
+                <button type="submit" class="btn-primary">Daftar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+

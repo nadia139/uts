@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Sistem Pemesanan Buku</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 History Transaksi</h1>
+            <a href="dashboard.html" class="btn-secondary">← Kembali ke Dashboard</a>
+        </header>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No. Transaksi</th>
+                        <th>Tanggal</th>
+                        <th>Nama Customer</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TRX001</td>
+                        <td>2025-08-20</td>
+                        <td>Rina Wulandari</td>
+                        <td>Pengantar Ilmu Komunikasi</td>
+                        <td>Rp 180.000</td>
+                        <td><span class="status-selesai">Selesai</span></td>
+                    </tr>
+                    <tr>
+                        <td>TRX002</td>
+                        <td>2025-08-22</td>
+                        <td>Agus Pranoto</td>
+                        <td>Manajemen Keuangan</td>
+                        <td>Rp 220.000</td>
+                        <td><span class="status-selesai">Selesai</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        if (!localStorage.getItem('currentUser')) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

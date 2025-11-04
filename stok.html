@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Buku - Sistem Pemesanan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Katalog Buku</h1>
+            <a href="dashboard.html" class="btn-secondary">← Kembali ke Dashboard</a>
+        </header>
+
+        <div class="actions">
+            <button id="tambahBuku" class="btn-primary">➕ Tambah Buku Baru</button>
+        </div>
+
+        <div class="books-grid" id="booksGrid">
+        </div>
+    </div>
+
+    <div id="modalTambahBuku" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Tambah Buku Baru</h2>
+            <form id="formTambahBuku">
+                <input type="text" placeholder="Kode Barang" required>
+                <input type="text" placeholder="Nama Barang" required>
+                <input type="text" placeholder="Jenis Barang" required>
+                <input type="text" placeholder="Edisi" required>
+                <input type="number" placeholder="Stok" required>
+                <input type="text" placeholder="Harga (contoh: Rp 180.000)" required>
+                <input type="text" placeholder="Nama File Gambar" required>
+                <button type="submit" class="btn-primary">Tambah Buku</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalDetailBuku" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalDetailContent">
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        if (!localStorage.getItem('currentUser')) {
+            window.location.href = 'index.html';
+        }
+        
+        displayBooksGrid();
+        
+        document.getElementById('tambahBuku').addEventListener('click', function() {
+            document.getElementById('modalTambahBuku').style.display = 'block';
+        });
+        
+        document.getElementById('formTambahBuku').addEventListener('submit', function(e) {
+            e.preventDefault();
+            tambahBukuBaru(this);
+        });
+
+        document.querySelectorAll('.close').forEach(closeBtn => {
+            closeBtn.addEventListener('click', function() {
+                this.closest('.modal').style.display = 'none';
+            });
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+<div class="actions">
+    <button id="tambahBuku" class="btn-primary">➕ Tambah Buku Baru</button>
+    <button id="toggleAdmin" class="btn-secondary">👨‍💼 Mode Admin</button>
+</div>

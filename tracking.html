@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking - Sistem Pemesanan Buku</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚚 Tracking Pengiriman</h1>
+            <a href="dashboard.html" class="btn-secondary">← Kembali ke Dashboard</a>
+        </header>
+
+        <div class="search-section">
+            <input type="text" id="inputTracking" placeholder="Masukkan Nomor Delivery Order (contoh: 20230012)">
+            <button id="cariTracking" class="btn-primary">Cari</button>
+        </div>
+
+        <div id="hasilTracking" class="tracking-result" style="display: none;">
+            <div class="tracking-info">
+                <h2>📦 Informasi Pengiriman</h2>
+                <div class="info-grid">
+                    <div><strong>Nomor DO:</strong> <span id="nomorDO">-</span></div>
+                    <div><strong>Nama Pemesan:</strong> <span id="namaPemesan">-</span></div>
+                    <div><strong>Status:</strong> <span id="statusPengiriman">-</span></div>
+                    <div><strong>Ekspedisi:</strong> <span id="ekspedisi">-</span></div>
+                    <div><strong>Tanggal Kirim:</strong> <span id="tanggalKirim">-</span></div>
+                    <div><strong>Jenis Paket:</strong> <span id="jenisPaket">-</span></div>
+                    <div><strong>Total Pembayaran:</strong> <span id="totalPembayaran">-</span></div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <h3>📊 Status Pengiriman</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">0%</div>
+            </div>
+
+            <div class="timeline">
+                <h3>🕒 Riwayat Perjalanan</h3>
+                <div id="daftarPerjalanan">
+                </div>
+            </div>
+        </div>
+
+        <div id="tidakDitemukan" class="error-message" style="display: none;">
+            ❌ Nomor Delivery Order tidak ditemukan.
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        if (!localStorage.getItem('currentUser')) {
+            window.location.href = 'index.html';
+        }
+        
+        document.getElementById('cariTracking').addEventListener('click', handleTrackingSearch);
+        document.getElementById('inputTracking').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleTrackingSearch();
+            }
+        });
+        
+        function handleTrackingSearch() {
+            const input = document.getElementById('inputTracking').value;
+            const hasilTracking = document.getElementById('hasilTracking');
+            const tidakDitemukan = document.getElementById('tidakDitemukan');
+            
+            if (!input) {
+                alert('Masukkan nomor Delivery Order');
+                return;
+            }
+            
+            const trackingData = dataTracking[input];
+            
+            if (trackingData) {
+                displayTrackingInfo(trackingData);
+                hasilTracking.style.display = 'block';
+                tidakDitemukan.style.display = 'none';
+            } else {
+                hasilTracking.style.display = 'none';
+                tidakDitemukan.style.display = 'block';
+            }
+        }
+        
+        function displayTrackingInfo(data) {
+            document.getElementById('nomorDO').textContent = data.nomorDO;
+            document.getElementById('namaPemesan').textContent = data.nama;
+            document.getElementById('statusPengiriman').textContent = data.status;
+            document.getElementById('ekspedisi').textContent = data.ekspedisi;
+            document.getElementById('tanggalKirim').textContent = data.tanggalKirim;
+            document.getElementById('jenisPaket').textContent = data.paket;
+            document.getElementById('totalPembayaran').textContent = data.total;
+            
+            let progress = 0;
+            if (data.status === 'Dikirim') progress = 30;
+            if (data.status === 'Dalam Perjalanan') progress = 70;
+            if (data.status === 'Selesai') progress = 100;
+            
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `${progress}%`;
+            
+            if (progress < 30) {
+                progressFill.style.background = '#e74c3c';
+            } else if (progress < 70) {
+                progressFill.style.background = '#f39c12';
+            } else {
+                progressFill.style.background = '#27ae60';
+            }
+            
+            const timeline = document.getElementById('daftarPerjalanan');
+            timeline.innerHTML = '';
+            
+            data.perjalanan.forEach(item => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                timelineItem.innerHTML = `
+                    <div class="timeline-time">${item.waktu}</div>
+                    <div class="timeline-desc">${item.keterangan}</div>
+                `;
+                timeline.appendChild(timelineItem);
+            });
+        }
+    </script>
+</body>
+</html>

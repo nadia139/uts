@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Buku</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .buku {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .harga {
+            color: green;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .gold {
+            background: gold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        .tombol {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .beli-sekarang {
+            background: red;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            flex: 2;
+        }
+        .tambah-troli {
+            background: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            flex: 1;
+        }
+        .troli {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: orange;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .jumlah {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>📚 Katalog Buku</h1>
+        <button onclick="keDashboard()">📊 Kembali ke Dashboard</button>
+        <button onclick="tambahBuku()">➕ Tambah Buku Baru</button>
+    </div>
+
+    <div class="buku">
+        <h3>KOMUNIKASI - Jurnalistik dan Populer</h3>
+        <p><strong>ASP4301</strong> | Buku Ajar | <strong>SGA330</strong> | Edisi 2</p>
+        <div class="harga">Rp 180.000</div>
+        <div class="gold">Gold 5%</div>
+        <div class="tombol">
+            <button class="beli-sekarang" onclick="beliSekarang(1, 'Jurnalistik dan Populer', 180000)">
+                🚀 Beli Sekarang
+            </button>
+            <button class="tambah-troli" onclick="tambahTroli(1, 'Jurnalistik dan Populer', 180000)">
+                🛒+
+            </button>
+        </div>
+    </div>
+
+    <div class="buku">
+        <h3>EKONOMI - Manajemen Keuangan</h3>
+        <p><strong>EKM4002</strong> | Buku Ajar | <strong>SGA332</strong> | Edisi 3</p>
+        <div class="harga">Rp 220.000</div>
+        <div class="gold">Gold 3%</div>
+        <div class="tombol">
+            <button class="beli-sekarang" onclick="beliSekarang(2, 'Manajemen Keuangan', 220000)">
+                🚀 Beli Sekarang
+            </button>
+            <button class="tambah-troli" onclick="tambahTroli(2, 'Manajemen Keuangan', 220000)">
+                🛒+
+            </button>
+        </div>
+    </div>
+
+    <!-- BUKU 3 -->
+    <div class="buku">
+        <h3>EKONOMI - Ekonomi Mikro</h3>
+        <p><strong>EKM4310</strong> | Buku Ajar | <strong>SGA221</strong> | Edisi 1</p>
+        <div class="harga">Rp 150.000</div>
+        <div class="gold">Gold 2%</div>
+        <div class="tombol">
+            <button class="beli-sekarang" onclick="beliSekarang(3, 'Ekonomi Mikro', 150000)">
+                🚀 Beli Sekarang
+            </button>
+            <button class="tambah-troli" onclick="tambahTroli(3, 'Ekonomi Mikro', 150000)">
+                🛒+
+            </button>
+        </div>
+    </div>
+
+    <div class="buku">
+        <h3>BIOLOGI - Anatomi Tubuh</h3>
+        <p><strong>BIO4211</strong> | Buku Ajar | Edisi 2</p>
+        <div class="harga">Rp 200.000</div>
+        <div class="gold">Gold 1%</div>
+        <div class="tombol">
+            <button class="beli-sekarang" onclick="beliSekarang(4, 'Anatomi Tubuh', 200000)">
+                🚀 Beli Sekarang
+            </button>
+            <button class="tambah-troli" onclick="tambahTroli(4, 'Anatomi Tubuh', 200000)">
+                🛒+
+            </button>
+        </div>
+    </div>
+
+    <div class="troli" onclick="lihatTroli()">
+        🛒
+        <div class="jumlah" id="jumlahItem">0</div>
+    </div>
+
+    <script>
+
+        let troli = JSON.parse(localStorage.getItem('troliBuku')) || [];
+
+        function tambahTroli(id, judul, harga) {
+            let bukuAda = troli.find(buku => buku.id === id);
+            
+            if (bukuAda) {
+                bukuAda.jumlah += 1;
+            } else {
+                troli.push({
+                    id: id,
+                    judul: judul,
+                    harga: harga,
+                    jumlah: 1
+                });
+            }
+            
+            localStorage.setItem('troliBuku', JSON.stringify(troli));
+            
+            updateJumlahTroli();
+            
+            alert('✅ ' + judul + ' berhasil ditambahkan ke troli!');
+            
+            const tombol = event.target;
+            tombol.textContent = '✅';
+            tombol.style.background = 'green';
+            
+            setTimeout(() => {
+                tombol.textContent = '🛒+';
+                tombol.style.background = 'blue';
+            }, 1000);
+        }
+
+        function beliSekarang(id, judul, harga) {
+            const beliCepat = [{
+                id: id,
+                judul: judul,
+                harga: harga,
+                jumlah: 1
+            }];
+
+            localStorage.setItem('troliBuku', JSON.stringify(beliCepat));
+            
+            tampilkanCheckout(beliCepat);
+        }
+
+        function lihatTroli() {
+            if (troli.length === 0) {
+                alert('Troli masih kosong!');
+            } else {
+                tampilkanCheckout(troli);
+            }
+        }
+        
+        function tampilkanCheckout(daftarBuku) {
+            let total = 0;
+            let detailBuku = '';
+            
+            daftarBuku.forEach(buku => {
+                const subTotal = buku.harga * buku.jumlah;
+                total += subTotal;
+                detailBuku += `• ${buku.judul} (${buku.jumlah}x) - Rp ${subTotal.toLocaleString()}\n`;
+            });
+            
+            const nama = prompt('Masukkan nama Anda:');
+            if (nama) {
+                const alamat = prompt('Masukkan alamat pengiriman:');
+                if (alamat) {
+                    alert(
+                        '✅ PEMESANAN BERHASIL!\n\n' +
+                        'Pembeli: ' + nama + '\n' +
+                        'Alamat: ' + alamat + '\n\n' +
+                        'Buku yang dibeli:\n' + detailBuku + '\n' +
+                        'TOTAL: Rp ' + total.toLocaleString() + '\n\n' +
+                        'Terima kasih telah berbelanja!'
+                    );
+                    
+                    troli = [];
+                    localStorage.removeItem('troliBuku');
+                    updateJumlahTroli();
+                }
+            }
+        }
+        
+        function updateJumlahTroli() {
+            const totalItem = troli.reduce((total, buku) => total + buku.jumlah, 0);
+            document.getElementById('jumlahItem').textContent = totalItem;
+        }
+        
+        function keDashboard() {
+            alert('Menuju Dashboard...');
+        }
+        
+        function tambahBuku() {
+            alert('Fitur tambah buku akan dibuka...');
+        }
+        
+        updateJumlahTroli();
+    </script>
+
+</body>
+</html>
